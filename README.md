@@ -4,6 +4,8 @@
 
 Relevant logics from the basic system B to the logic R, in Lean 4 on top of Mathlib: Hilbert systems, Routley–Meyer frames and variable sharing.
 
+**[Tour with examples](https://moenarch-research.github.io/relevant-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/relevant-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -40,6 +42,13 @@ Then `import RelevantLogic`, or a single module. Version 0.1.0 is built with Lea
 The language is propositional, without the constant `t` and without fusion. Soundness for Routley–Meyer frames is proved, and completeness is not. Frames have a single base point; models with a set of normal worlds are not covered.
 
 Belnap’s matrix is used for soundness only. It does not characterise R. No finite matrix can, because R is undecidable (A. Urquhart 1984); that result is not formalised here. Ticket entailment T, RW and RM are defined as sets of schemes, but the library proves only a few facts about them. Entailment E is not defined.
+
+## Related work
+
+* [R1Undecidable](https://github.com/TheLanguageGamer/R1Undecidable) proves in Lean that R is undecidable, even for formulas with only one variable. Its subject is this one theorem.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, has the basic logic B with separating matrices, De Morgan monoids, Belnap’s matrix with eight values and Brady’s matrix for depth relevance. Its companion repositories contain variable sharing with signs for a logic above Fuhrmann’s system BM, and frames of Routley and Meyer with a completeness theorem for combinations of relevant and epistemic logic. This library treats R itself, and it proves which property of frames belongs to which axiom.
+* [Relevant-Logic-Lean](https://github.com/James-Oswald/Relevant-Logic-Lean) works on soundness and completeness of B for Routley–Meyer models. When we looked, the completeness proof was not finished.
+* [TernaryFrames](https://github.com/lucyhorowitz/TernaryFrames) defines ternary frames for substructural logics and relates them to incoherence spaces.
 
 ## Checks
 
