@@ -107,6 +107,7 @@ theorem holds_base_imp_iff :
     F.Holds V F.base (φ ⇒ ψ) ↔ ∀ a, F.Holds V a φ → F.Holds V a ψ :=
   ⟨fun h a => h a a (F.base_refl a), fun h a _ hab hφ => (h a hφ).mono hab⟩
 
+/-- A double negation is true at the same points as the formula. -/
 theorem holds_neg_neg_iff {a : W} : F.Holds V a (∼∼φ) ↔ F.Holds V a φ := by
   simp only [Holds, F.star_star, not_not]
 

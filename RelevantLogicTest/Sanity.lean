@@ -115,6 +115,41 @@ example : Scheme.B ⊆ Scheme.DW ∧ Scheme.DW ⊆ Scheme.TW ∧ Scheme.TW ⊆ S
   simp [Scheme.B, Scheme.DW, Scheme.TW, Scheme.T, Scheme.RW, Scheme.R, Scheme.RM,
     Set.insert_subset_iff]
 
+/-- A frame whose star is the identity. The point `true` sees only `true, false, false`. -/
+def ticketFrame : Frame Bool where
+  base := false
+  R a b c := if a then b = false ∧ c = false else b = c
+  star := id
+  base_refl := by decide
+  star_star := by decide
+  star_anti := by decide
+  anti_left := by decide
+  anti_mid := by decide
+  mono_right := by decide
+
+instance (a b c : Bool) : Decidable (ticketFrame.R a b c) :=
+  inferInstanceAs (Decidable (if a then _ ∧ _ else _))
+
+/-- Each system from B to T has an axiom that the one before does not prove: contraposition is new
+in DW, prefixing and suffixing are new in TW, contraction and reductio are new in T. -/
+example : let new (S S' : Set Scheme) (s : Scheme) :=
+      Provable S' (s.inst (.atom 0) (.atom 1) (.atom 2) : Formula (Fin 3)) ∧
+        ¬ Provable S (s.inst (.atom 0) (.atom 1) (.atom 2) : Formula (Fin 3))
+    new Scheme.B Scheme.DW contraposition ∧ new Scheme.DW Scheme.TW prefixing ∧
+      new Scheme.DW Scheme.TW suffixing ∧ new Scheme.TW Scheme.T contraction ∧
+      new Scheme.TW Scheme.T reductio := by
+  have hDW : ∀ s ∈ Scheme.DW, s.Condition ticketFrame := by
+    simp only [Scheme.DW, Set.mem_singleton_iff, forall_eq]
+    decide
+  have hTW : ∀ s ∈ Scheme.TW, s.Condition contractionFrame := by
+    simp only [Scheme.TW, Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq]
+    decide
+  exact ⟨⟨.scheme (by simp [Scheme.DW]) _ _ _, Provable.not_scheme_B _⟩,
+    ⟨.scheme (by simp [Scheme.TW]) _ _ _, Provable.not_inst _ hDW (by decide)⟩,
+    ⟨.scheme (by simp [Scheme.TW]) _ _ _, Provable.not_inst _ hDW (by decide)⟩,
+    ⟨.scheme (by simp [Scheme.T]) _ _ _, Provable.not_inst _ hTW (by decide)⟩,
+    ⟨.scheme (by simp [Scheme.T]) _ _ _, Provable.not_inst _ hTW (by decide)⟩⟩
+
 /-- T is properly contained in R: assertion is not a theorem of T. -/
 example : ¬ Provable Scheme.T (.atom 0 ⇒ (.atom 0 ⇒ .atom 1) ⇒ .atom 1 : Formula (Fin 3)) :=
   Provable.not_inst (s := .assertion) assertionFrame
