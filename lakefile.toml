@@ -1,0 +1,26 @@
+name = "RelevantLogic"
+version = "0.1.0"
+description = "Relevant logics from B to R: Hilbert systems, Routley–Meyer frames and variable sharing"
+keywords = ["logic", "relevant logic", "relevance logic", "Routley\u2013Meyer semantics"]
+homepage = "https://github.com/moenarch-research/relevant-logic"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["RelevantLogic"]
+testDriver = "RelevantLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "RelevantLogic"
+
+[[lean_lib]]
+name = "RelevantLogicTest"
+globs = ["RelevantLogicTest.+"]
